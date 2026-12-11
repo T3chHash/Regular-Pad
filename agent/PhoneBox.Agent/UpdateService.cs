@@ -1035,9 +1035,9 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         {
             var name = a.GetProperty("name").GetString() ?? "";
             var url = a.GetProperty("browser_download_url").GetString();
-            if (name.StartsWith("PhoneBox-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
-            if (name.StartsWith("PhoneBoxAgent-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase)) zip = url;
-            if (name.StartsWith("PhoneBox-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.dmg", StringComparison.OrdinalIgnoreCase)) dmg = url;
+            if ((name.StartsWith("Regular-Pad-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneBox-", StringComparison.OrdinalIgnoreCase)) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
+            if ((name.StartsWith("Regular-Pad-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneBoxAgent-", StringComparison.OrdinalIgnoreCase)) && name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase)) zip = url;
+            if ((name.StartsWith("Regular-Pad-", StringComparison.OrdinalIgnoreCase) || name.StartsWith("PhoneBox-", StringComparison.OrdinalIgnoreCase)) && name.EndsWith($"-{rid}.dmg", StringComparison.OrdinalIgnoreCase)) dmg = url;
             if (name.StartsWith("SHA256SUMS-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) sums = url;
         }
         var tag = release.GetProperty("tag_name").GetString() ?? "";
