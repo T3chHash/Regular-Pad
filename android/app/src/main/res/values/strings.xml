@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Regular Pad</string>
+    <string name="title_activity_main">Regular Pad</string>
+    <string name="package_name">com.techhash.regularpad</string>
+    <string name="custom_url_scheme">com.techhash.regularpad</string>
+</resources>

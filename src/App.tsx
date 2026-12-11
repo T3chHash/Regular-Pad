@@ -17,6 +17,7 @@ import {
   Smartphone,
   Trash2,
   Upload,
+  Usb,
   Volume2,
   Wifi,
   WifiOff,
@@ -97,6 +98,12 @@ export const App: React.FC = () => {
   const [tab, setTab] = useState<TabKey>('overview');
   const [qrInfo, setQrInfo] = useState<{ pairingCode: string; url: string; qrDataUrl: string; localIp: string; port?: number } | null>(null);
   const [sysInfo, setSysInfo] = useState<Record<string, any> | null>(null);
+  const [usbStatus, setUsbStatus] = useState<{
+    adbAvailable: boolean;
+    devices: Array<{ serial: string; state: string; model?: string; reverseActive: boolean }>;
+    usbInterfaces: Array<{ name: string; address: string }>;
+  } | null>(null);
+  const [usbMsg, setUsbMsg] = useState('');
   const [actionSearch, setActionSearch] = useState('');
   const [forceOnboarding, setForceOnboarding] = useState(false);
 
@@ -114,6 +121,7 @@ export const App: React.FC = () => {
   const loadMeta = () => {
     fetch('/api/pairing/qr').then((r) => r.json()).then(setQrInfo).catch(() => {});
     fetch('/api/system/info').then((r) => r.json()).then(setSysInfo).catch(() => {});
+    fetch('/api/usb/status').then((r) => r.json()).then(setUsbStatus).catch(() => {});
   };
 
   useEffect(() => {
@@ -406,8 +414,54 @@ export const App: React.FC = () => {
                 </button>
               </div>
 
-              <div className="rp-card">
-                <h3 style={{ marginTop: 0, fontSize: 15 }}>Connected & Paired Devices ({devices.length})</h3>
+              <div style={{ display: 'grid', gap: 18 }}>
+                <div className="rp-card">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <Usb size={17} color="#eab308" />
+                      <h3 style={{ margin: 0, fontSize: 15 }}>USB Wired Connection (ADB & USB Tethering)</h3>
+                    </div>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button className="rp-btn" onClick={loadMeta}>
+                        <RefreshCw size={13} /> Scan USB
+                      </button>
+                      <button
+                        className="rp-btn rp-btn-primary"
+                        onClick={async () => {
+                          const res = await fetch('/api/usb/connect', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+                          const data = await res.json();
+                          setUsbMsg(data.detail ?? '');
+                          if (data.status) setUsbStatus(data.status);
+                        }}
+                      >
+                        <Usb size={13} /> Bridge USB Phone
+                      </button>
+                    </div>
+                  </div>
+                  <div style={{ fontSize: 12.5, color: 'var(--text-muted)', marginBottom: 10 }}>
+                    Plug your phone into PC via USB cable. Regular Pad automatically forwards <code>127.0.0.1:4747</code> over ADB, or use USB Tethering interfaces below.
+                  </div>
+                  {usbMsg && <div className="badge-yellow" style={{ marginBottom: 10 }}>{usbMsg}</div>}
+                  {usbStatus?.devices && usbStatus.devices.length > 0 ? (
+                    <div style={{ display: 'grid', gap: 8 }}>
+                      {usbStatus.devices.map((u) => (
+                        <div key={u.serial} style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 12px', background: 'var(--bg-base)', borderRadius: 8, fontSize: 12.5 }}>
+                          <span><strong>{u.model ?? u.serial}</strong> <span style={{ color: 'var(--text-muted)' }}>({u.state})</span></span>
+                          <span className={u.reverseActive ? 'badge-yellow' : 'badge-red'}>
+                            {u.reverseActive ? 'USB Tunnel Active (127.0.0.1:4747)' : u.state}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                      No ADB USB devices detected yet. {usbStatus?.usbInterfaces?.length ? `USB Network IPs: ${usbStatus.usbInterfaces.map((i) => i.address).join(', ')}` : ''}
+                    </div>
+                  )}
+                </div>
+
+                <div className="rp-card">
+                  <h3 style={{ marginTop: 0, fontSize: 15 }}>Connected & Paired Devices ({devices.length})</h3>
                 {devices.length === 0 ? (
                   <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>
                     No mobile devices paired yet. Scan the QR code or open the Mobile Controller URL on your phone over Wi-Fi.
@@ -472,6 +526,7 @@ export const App: React.FC = () => {
                     ))}
                   </div>
                 )}
+                </div>
               </div>
             </div>
           )}

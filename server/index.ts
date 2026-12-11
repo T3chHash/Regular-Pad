@@ -45,6 +45,7 @@ import { detectHotkeyConflicts, GlobalHotkeyService } from './hotkeys.js';
 import { discoverPlugins, setPluginState } from './plugins.js';
 import { ActiveWindowWatcher } from './windowWatcher.js';
 import { startDiscoveryResponder } from './discovery.js';
+import { UsbBridgeService } from './usbBridge.js';
 import type { ActionSpec, DeckButton, HotkeyBinding, PairedDevice, Profile } from './types.js';
 
 const SYSTEM_POWER_TYPES = new Set(['lock_pc', 'sleep_pc', 'restart_pc', 'shutdown_pc', 'custom_command']);
@@ -158,6 +159,12 @@ export async function startServer(overridePort?: number): Promise<RunningServer>
   windowWatcher.start();
 
   const stopDiscovery = startDiscoveryResponder(() => activePort);
+
+  const usbBridge = new UsbBridgeService(
+    () => activePort,
+    (usbDevices) => broadcast('usb:updated', usbDevices)
+  );
+  usbBridge.start();
 
   // Security guard for LAN requests: localhost desktop UI is trusted; remote callers must present valid paired device token
   function requireAuthorizedClient(req: Request, res: Response, next: NextFunction): void {
@@ -326,6 +333,18 @@ export async function startServer(overridePort?: number): Promise<RunningServer>
   app.get('/api/audio/devices', async (_req, res) => {
     const info = await listAudioDevices();
     res.json(info);
+  });
+
+  app.get('/api/usb/status', async (_req, res) => {
+    const status = await usbBridge.listDevices();
+    res.json(status);
+  });
+
+  app.post('/api/usb/connect', async (req, res) => {
+    const serial = typeof req.body?.serial === 'string' ? req.body.serial : undefined;
+    const result = await usbBridge.enableReverse(serial);
+    const status = await usbBridge.listDevices();
+    res.json({ ...result, status });
   });
 
   app.get('/api/features/status', (_req, res) => {
@@ -791,6 +810,7 @@ export async function startServer(overridePort?: number): Promise<RunningServer>
   const stop = async () => {
     hotkeyService.stop();
     windowWatcher.stop();
+    usbBridge.stop();
     stopDiscovery();
     for (const c of clients) {
       try {

@@ -127,8 +127,8 @@ export function useRegularPad(role: 'desktop' | 'mobile' = 'desktop', token?: st
     let timer: number | undefined;
 
     const connect = () => {
-      const proto = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const host = customHost ? customHost.replace(/^https?:\/\//, '') : window.location.host;
+      const proto = customHost ? 'ws:' : window.location.protocol === 'https:' ? 'wss:' : 'ws:';
       const qs = new URLSearchParams({ role });
       if (token) qs.set('token', token);
       const ws = new WebSocket(`${proto}//${host}/ws?${qs.toString()}`);
