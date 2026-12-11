@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-server/
+dist-electron/
+release/
+data/
+*.db
+*.log
+.DS_Store
