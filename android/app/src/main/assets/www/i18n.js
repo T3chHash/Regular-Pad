@@ -27,6 +27,7 @@
     { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', locale: 'hi-IN' },
     { code: 'cs', name: 'Czech', nativeName: 'Čeština', locale: 'cs-CZ' },
     { code: 'ar', name: 'Arabic', nativeName: 'العربية', locale: 'ar', dir: 'rtl' },
+    { code: 'fa', name: 'Persian', nativeName: 'فارسی', locale: 'fa-IR', dir: 'rtl' },
     { code: 'zh-Hant', name: 'Traditional Chinese', nativeName: '中文（繁體）', locale: 'zh-TW' },
   ]);
 

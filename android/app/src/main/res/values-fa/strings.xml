@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pair_title">جفت‌سازی با کامپیوتر؟</string>
+    <string name="pair_message">\"%1$s\" در آدرس %2$s (پورت %3$d).\n\nمطمئن شوید کد %4$s در پنجره جفت‌سازی کامپیوتر نمایش داده شده است.\n\nفقط در صورتی ادامه دهید که خودتان جفت‌سازی را شروع کرده‌اید.</string>
+    <string name="pair_positive">جفت‌سازی</string>
+    <string name="pair_negative">لغو</string>
+    <string name="pair_progress">در حال جفت‌سازی با %1$s…</string>
+    <string name="pair_done">با %1$s جفت شد</string>
+    <string name="pair_failed_title">جفت‌سازی انجام نشد</string>
+    <string name="pair_failed_unreachable">دسترسی به %1$s در %2$s ممکن نشد. گوشی و کامپیوتر باید روی یک شبکه باشند و فایروال اجازه اتصال به Regular Pad را بدهد.</string>
+    <string name="pair_failed_code">%1$s کد را نپذیرفت: هر کد یک‌بار و به مدت ۵ دقیقه معتبر است.</string>
+    <string name="pair_failed_answer">%1$s پاسخ %2$d داد.</string>
+    <string name="pair_failed_certificate">گواهی کامپیوتر با کد QR مطابقت ندارد. دوباره جفت‌سازی کنید.</string>
+    <string name="ok">تأیید</string>
+    <string name="webview_failed">پنل روی این گوشی اجرا نشد: اندروید نتوانست WebView را راه‌اندازی کند.</string>
+    <string name="no_clock_app">برنامه ساعت پیدا نشد</string>
+</resources>

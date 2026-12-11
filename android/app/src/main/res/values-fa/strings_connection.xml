@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="conn_title">اتصال وای‌فای</string>
+    <string name="conn_message">کامپیوتر: %1$s\nآدرس‌های جفت‌شده: %2$s\nآخرین آدرس یافت‌شده: %3$s\nمتصل از طریق: %4$s\n\nدر شبکه وای‌فای دیگر، آدرس IP را وارد کنید یا جستجو بزنید.</string>
+    <string name="conn_hint">مثلاً 192.168.1.20</string>
+    <string name="conn_none">هیچ‌کدام</string>
+    <string name="conn_route_none">متصل نیست</string>
+    <string name="conn_save">ذخیره</string>
+    <string name="conn_search">جستجو در این وای‌فای</string>
+    <string name="conn_saved">ذخیره شد. در حال اتصال…</string>
+    <string name="conn_invalid">ذخیره نشد: آدرس IP یا نام میزبان معتبر وارد کنید.</string>
+    <string name="conn_searching">در حال جستجوی کامپیوتر در این وای‌فای…</string>
+    <string name="conn_found">کامپیوتر در %1$s پیدا شد</string>
+    <string name="conn_not_found">کامپیوتر در این وای‌فای پیدا نشد. مطمئن شوید Regular Pad باز است و وای‌فای آن روشن است.</string>
+    <string name="conn_not_paired">این گوشی هنوز با کامپیوتری جفت نشده است. یک‌بار با کابل USB وصل کنید یا QR کد را اسکن کنید.</string>
+    <string name="conn_auto">جستجوی خودکار هنگام عدم پاسخ کامپیوتر</string>
+</resources>
